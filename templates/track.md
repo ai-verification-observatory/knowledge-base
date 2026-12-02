@@ -2,6 +2,10 @@
 title: Short name
 question: The research question, as one sentence ending in a question mark?
 status: open
+area: collect
+maturity: research
+related: [memory-exhaustion]
+tags: []
 ---
 
 ## Why it matters
@@ -19,7 +23,7 @@ The findings that matter most, each with a link and its status.
 
 ## Open questions
 
-What nobody on the track has answered yet.
+Links to its notes in `problems/`, highest priority first.
 
 ## Sources
 

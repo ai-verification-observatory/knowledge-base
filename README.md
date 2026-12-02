@@ -9,13 +9,17 @@ Every repository in the organisation runs its own experiment. This one holds wha
 | Folder | One file per | Example |
 |---|---|---|
 | [`tracks/`](tracks) | research question, shared by several projects | [memory exhaustion](tracks/memory-exhaustion.md) |
+| [`problems/`](problems) | open problem, under one track | [compression of challenged state](problems/state-compression.md) |
+| [`claims/`](claims) | claim an agreement might verify | [declared inference only](claims/declared-inference-only.md) |
 | [`projects/`](projects) | repository or experiment in the organisation | [poc-memory-exhaustion](projects/poc-memory-exhaustion.md) |
 | [`findings/`](findings) | result: positive, negative or inconclusive | none yet |
 | [`sources/`](sources) | paper, post or code base we rely on | [SASH concept note](sources/sash-memory-exhaustion-note.md) |
 | [`workflows/`](workflows) | way we work together | [report a finding](workflows/report-a-finding.md) |
 | [`templates/`](templates) | note type, to copy | [finding](templates/finding.md) |
 
-Start at [`index.md`](index.md). It lists every track, project and recent finding.
+Start at [`index.md`](index.md). It lists every track by area, the high-priority open problems, the claims and recent findings.
+
+The initial map follows James Petrie's draft [research priorities for AI compute verification](sources/petrie-compute-verification-priorities.md), a note on which of its problems are purely mathematical, and topics from community discussion. For a catalogue of existing mechanisms and implementations, see the external [AI Verification Tech Map](sources/trustbutveri-tech-map.md); this repository records questions, problems and our own results instead.
 
 ## Principles
 

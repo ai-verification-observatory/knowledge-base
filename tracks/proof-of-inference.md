@@ -2,6 +2,10 @@
 title: Proof of inference
 question: What does it cost to prove that a reply is exactly what a committed model computes for a prompt, and what does each proof actually establish?
 status: open
+area: analyse
+maturity: research
+related: [zk-proofs, recomputation, overhead-benchmarks, inference-verification]
+tags: []
 ---
 
 ## Why it matters
@@ -20,10 +24,12 @@ No findings recorded here yet. Results live at [inferenceproofs.ai](https://www.
 
 ## Open questions
 
-- How to put systems with different trust models (cryptographic proofs, sampling, recomputation, trusted hardware) on one scale.
-- Soundness and weight secrecy are taken from each system's documentation. Who tests them adversarially?
-- A proof binds a reply to committed weights. It does not show who owns the weights, that the proved reply was the one served, or that the model is safe.
+- [Adversarial soundness testing](../problems/adversarial-soundness-testing.md): Who tests the soundness and weight-secrecy claims of proof systems adversarially? (empirical, medium priority)
+- [Comparing trust models](../problems/cross-trust-model-comparison.md): How can proofs, sampling, recomputation and trusted hardware be compared on one scale? (empirical, medium priority)
+- [Binding the proved reply to the served one](../problems/served-reply-binding.md): How does a protocol show that the reply it proves is the reply actually served? (engineering, medium priority)
 
 ## Sources
 
 - [Inference Proofs RFCs](https://github.com/ai-verification-observatory/inference-proofs/blob/main/rfcs/README.md)
+- [Attestable, Proving LLMs at Scale (2026)](../sources/attestable-proving-llms-scale.md)
+- [Sun, Li, Zhang, zkLLM: Zero Knowledge Proofs for Large Language Models (CCS 2024)](../sources/zkllm.md)

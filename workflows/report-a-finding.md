@@ -7,7 +7,7 @@ A finding is one result, with the evidence to check it. Negative and inconclusiv
 1. **Commit the evidence in the project repository first**: code, command, results file or run log. A finding links to it by commit, not by branch.
 2. **Copy [`templates/finding.md`](../templates/finding.md)** to `findings/YYYY-MM-DD-<slug>.md`. The date is the day of the run.
 3. **Fill every section.** Claim, setup, result, residual, next. Pick the `strength` honestly: `timed` for a timing-based check, `sampled` for a statistical one, `measured` for a plain measurement with no adversary, `argued` for reasoning with no run behind it.
-4. **Link it** from the project note's Findings list, from the track's What we know section if it changes the picture, and from [`index.md`](../index.md).
+4. **Link it** from the project note's Findings list, from the track's What we know section if it changes the picture, and from [`index.md`](../index.md). If it answers part of an open problem, name the problem in `problems:` and update that problem's `status`.
 5. **Run `python3 scripts/check.py`** and open a pull request. Tag the maintainers of other projects on the same track.
 
 ## Reproducing someone else's finding
