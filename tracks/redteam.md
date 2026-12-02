@@ -2,6 +2,10 @@
 title: Red team
 question: Can agents find what breaks a verification design, experiment or prototype before anyone relies on it?
 status: open
+area: methods
+maturity: research
+related: [threat-models, tamper-evidence]
+tags: []
 ---
 
 ## Why it matters
@@ -20,9 +24,9 @@ No findings yet.
 
 ## Open questions
 
-- Can an agent tell a real break from a plausible-sounding one without a human rerunning it?
-- Which attack classes do agents find well (permissive verifiers, measurement confounds) and which do they miss (cryptographic soundness)?
-- How to disclose a break in a system outside the organisation, and to whom, without slowing the open work down.
+- [Agent attack coverage](../problems/agent-attack-coverage.md): Which attack classes do agents find well, and which do they miss? (empirical, medium priority)
+- [Confirming agent-found breaks](../problems/agent-break-confirmation.md): Can an agent tell a real break from a plausible-sounding one without a human rerunning it? (empirical, medium priority)
+- [Disclosure outside the organisation](../problems/external-disclosure.md): How should a break in a system outside the organisation be disclosed, and to whom? (policy, low priority)
 
 ## Sources
 

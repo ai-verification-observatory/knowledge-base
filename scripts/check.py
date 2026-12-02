@@ -6,7 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = {
-    "tracks": {"title": None, "question": None, "status": {"open", "paused", "closed"}},
+    "tracks": {"title": None, "question": None, "status": {"open", "paused", "closed"},
+               "area": {"quantify", "collect", "analyse", "defend", "protocols", "strategy", "methods"},
+               "maturity": {"deployable", "engineering", "research", "speculative"}},
     "projects": {"title": None, "track": None, "repo": None, "maintainers": None,
                  "status": {"scaffold", "active", "paused", "done", "archived"}, "started": None},
     "findings": {"title": None, "track": None, "project": None,
@@ -15,8 +17,14 @@ SCHEMA = {
                  "status": {"reported", "reproduced", "retracted"},
                  "evidence": None, "date": None, "authors": None},
     "sources": {"title": None, "url": None, "kind": {"paper", "post", "code", "talk", "dataset"}, "tracks": None},
+    "problems": {"title": None, "question": None, "track": None,
+                 "kind": {"math", "hardware-model", "hardware", "engineering", "empirical", "policy"},
+                 "status": {"open", "partial", "solved"}, "priority": {"high", "medium", "low"}},
+    "claims": {"title": None, "category": {"compute", "training", "evaluation", "inference", "control", "governance"},
+               "polarity": {"positive", "negative"}, "tracks": None},
 }
 REFS = {"track": "tracks", "project": "projects"}  # key -> folder its value must name
+LISTREFS = {"tracks": "tracks", "related": "tracks", "sources": "sources", "problems": "problems"}  # list key -> folder of each item
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -42,6 +50,10 @@ def check_note(path, folder, errors):
             errors.append(f"{path}: '{key}: {value}' not in {sorted(allowed)}")
         elif key in REFS and not (ROOT / REFS[key] / f"{value}.md").exists():
             errors.append(f"{path}: '{key}: {value}' names no file in {REFS[key]}/")
+    for key, target in LISTREFS.items():
+        for item in fm.get(key, "").strip("[]").split(","):
+            if item.strip() and not (ROOT / target / f"{item.strip()}.md").exists():
+                errors.append(f"{path}: '{key}' item '{item.strip()}' names no file in {target}/")
     if folder == "findings":
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md", path.name):
             errors.append(f"{path}: name must be YYYY-MM-DD-<slug>.md")

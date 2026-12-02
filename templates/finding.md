@@ -2,6 +2,7 @@
 title: One sentence stating the result
 track: memory-exhaustion
 project: poc-memory-exhaustion
+problems: [state-compression]
 result: negative
 strength: timed
 status: reported

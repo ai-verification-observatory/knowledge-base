@@ -2,6 +2,10 @@
 title: Autoresearch
 question: Can coding agents run AI verification experiments in a loop and produce findings that hold up under human review?
 status: open
+area: methods
+maturity: research
+related: [redteam]
+tags: []
 ---
 
 ## Why it matters
@@ -20,9 +24,9 @@ No findings yet.
 
 ## Open questions
 
-- Which verification metric can a loop optimise without learning to weaken the check behind it?
-- How much review does one loop's output cost a human, and does it beat doing the runs by hand?
-- Can a workflow loop improve `AGENTS.md`, templates and workflows from review friction without drifting from what the teams want?
+- [Metric gaming in research loops](../problems/loop-metric-gaming.md): Which verification metric can a loop optimise without learning to weaken the check behind it? (empirical, medium priority)
+- [Review cost of loop output](../problems/loop-review-cost.md): How much human review does one loop's output need, and does it beat doing the runs by hand? (empirical, low priority)
+- [Workflow loop drift](../problems/workflow-loop-drift.md): Can a workflow loop improve rules, templates and workflows from review friction without drifting from what teams want? (empirical, low priority)
 
 ## Sources
 
